@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorldWide News - Breaking News from Around the Globe</title>
+    <!-- Google Fonts - Sinhala Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Serif+Sinhala:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Sinhala', 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(-45deg, #e8f4fd, #f5f5f5, #f0e8ff, #fff5f5);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Animated floating orbs */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(102, 126, 234, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(118, 75, 162, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 40% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+            animation: floatingOrbs 20s ease-in-out infinite;
+        }
+
+        @keyframes floatingOrbs {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(30px, -30px) scale(1.05);
+            }
+            66% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-image {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .submit-news-btn {
+            background: white;
+            color: #667eea;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .submit-news-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-category {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .news-excerpt {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* Article Page */
+        .article-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .article-image {
+            width: 100%;
+            height: auto;
+            max-height: 600px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .article-image {
+                max-height: 400px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .article-image {
+                max-height: 300px;
+            }
+        }
+
+        .article-body {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            line-height: 1.8;
+        }
+
+        .article-body p {
+            margin-bottom: 1rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            margin-top: 1.5rem;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #5568d3;
+        }
+
+        .related-news {
+            margin-top: 3rem;
+        }
+
+        .related-news h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        /* Submit News Form */
+        .submit-panel {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="file"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .info-box {
+            background: #e8f4fd;
+            border-left: 4px solid #667eea;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: #555;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            margin-bottom: 1rem;
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="logo.png" alt="WorldWide News Logo" class="logo-image">
+                    <h1>WorldWide News</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="event.preventDefault(); currentFilter = null; showHome()">Home</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); filterCategory('World')">World</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); filterCategory('Business')">Business</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); filterCategory('Technology')">Technology</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); filterCategory('Sports')">Sports</a></li>
+                    </ul>
+                </nav>
+                <a href="#" class="submit-news-btn" onclick="event.preventDefault(); showSubmitForm()">📝 Submit News</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home Page -->
+        <div id="homePage">
+            <h2 class="page-title">Latest News</h2>
+            <div class="news-grid" id="newsGrid"></div>
+        </div>
+
+        <!-- Article Page -->
+        <div id="articlePage" class="hidden">
+            <a href="#" class="back-btn" onclick="event.preventDefault(); currentFilter = null; showHome()">← Back to Home</a>
+            <div class="article-header">
+                <span class="news-category" id="articleCategory"></span>
+                <h2 class="page-title" id="articleTitle"></h2>
+                <div class="news-meta">
+                    <span id="articleDate"></span>
+                    <span id="articleAuthor"></span>
+                </div>
+            </div>
+            <img id="articleImage" class="article-image" src="" alt="">
+            <div id="articleVideoContainer"></div>
+            <div class="article-body" id="articleBody"></div>
+            
+            <div class="related-news">
+                <h3>Related News</h3>
+                <div class="news-grid" id="relatedNews"></div>
+            </div>
+        </div>
+
+        <!-- Submit News Page -->
+        <div id="submitPage" class="hidden">
+            <a href="#" class="back-btn" onclick="event.preventDefault(); currentFilter = null; showHome()">← Back to Home</a>
+            <h2 class="page-title">Submit Your News Story</h2>
+            <div class="submit-panel">
+                <div class="info-box">
+                    <p><strong>📢 Share Your Story!</strong> Submit your news story for review. Our editorial team will review and publish it if approved.</p>
+                </div>
+                
+                <div id="successMessage" class="success-message hidden">
+                    ✅ Thank you! Your news submission has been received and is under review.
+                </div>
+
+                <form id="submitForm" onsubmit="submitNews(event)">
+                    <div class="form-group">
+                        <label for="submitAuthor">Your Name *</label>
+                        <input type="text" id="submitAuthor" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="submitEmail">Your Email *</label>
+                        <input type="email" id="submitEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="submitTitle">News Title *</label>
+                        <input type="text" id="submitTitle" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="submitCategory">Category *</label>
+                        <select id="submitCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="World">World</option>
+                            <option value="Business">Business</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Entertainment">Entertainment</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="submitExcerpt">Brief Summary *</label>
+                        <textarea id="submitExcerpt" placeholder="Write a short summary of your news story..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="submitContent">Full Story *</label>
+                        <textarea id="submitContent" placeholder="Write your complete news story here..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="submitImage">Upload Image (optional)</label>
+                        <input type="file" id="submitImage" accept="image/*">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="submitVideo">Upload Video (optional)</label>
+                        <input type="file" id="submitVideo" accept="video/*">
+                    </div>
+                    
+                    <button type="submit" class="btn">Submit for Review</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 WorldWide News. All rights reserved. | Delivering news from around the globe</p>
+        </div>
+    </footer>
+
+    <script>
+        let newsArticles = [];
+        let pendingSubmissions = [];
+        let currentFilter = null;
+
+        // Load news from data file
+        function loadNews() {
+            // This will load news from the shared data file
+            // The admin panel will save to the same file
+            const savedNews = localStorage.getItem('newsArticles');
+            if (savedNews) {
+                newsArticles = JSON.parse(savedNews);
+            } else {
+                initSampleNews();
+            }
+            renderNews();
+        }
+
+        // Initialize with sample news
+        function initSampleNews() {
+            const samples = [
+                {
+                    id: 1,
+                    title: "Global Climate Summit Reaches Historic Agreement",
+                    category: "World",
+                    excerpt: "World leaders commit to ambitious carbon reduction targets in landmark climate deal.",
+                    content: "In a historic moment for environmental policy, representatives from over 190 countries have reached a comprehensive agreement on climate action. The summit, held in Geneva, concluded with unprecedented commitments to reduce carbon emissions by 50% before 2030. The agreement includes substantial funding for developing nations to transition to renewable energy sources and adapt to climate change impacts. Scientists and environmental groups have cautiously welcomed the deal, calling it a crucial step forward in the fight against global warming.",
+                    image: "https://images.unsplash.com/photo-1569163139394-de4798aa62b6?w=800",
+                    author: "Sarah Johnson",
+                    date: new Date().toLocaleDateString(),
+                    status: "published"
+                },
+                {
+                    id: 2,
+                    title: "Tech Giant Unveils Revolutionary AI Assistant",
+                    category: "Technology",
+                    excerpt: "New AI technology promises to transform how we interact with computers and smart devices.",
+                    content: "A leading technology company has announced a breakthrough in artificial intelligence that could revolutionize human-computer interaction. The new AI assistant uses advanced natural language processing and machine learning algorithms to understand context and intent with unprecedented accuracy. Early testing shows the system can handle complex multi-step tasks, learn user preferences, and integrate seamlessly across devices. Industry experts predict this technology will set new standards for AI assistants and spark innovation across the tech sector.",
+                    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800",
+                    author: "Michael Chen",
+                    date: new Date().toLocaleDateString(),
+                    status: "published"
+                },
+                {
+                    id: 3,
+                    title: "Olympic Champion Breaks World Record",
+                    category: "Sports",
+                    excerpt: "Track star shatters 20-year-old record in stunning performance at international championships.",
+                    content: "The athletics world witnessed history as Olympic champion Maria Rodriguez broke a 20-year-old world record in the 400-meter sprint. Running in perfect conditions at the World Championships, Rodriguez crossed the finish line in an astonishing 47.83 seconds, improving the previous record by 0.15 seconds. Her victory lap was met with thunderous applause from the capacity crowd. Sports analysts are calling this one of the greatest achievements in track and field history.",
+                    image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800",
+                    author: "David Martinez",
+                    date: new Date().toLocaleDateString(),
+                    status: "published"
+                }
+            ];
+            
+            newsArticles = samples;
+            localStorage.setItem('newsArticles', JSON.stringify(newsArticles));
+        }
+
+        function submitNews(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('submitTitle').value;
+            const category = document.getElementById('submitCategory').value;
+            const excerpt = document.getElementById('submitExcerpt').value;
+            const content = document.getElementById('submitContent').value;
+            const author = document.getElementById('submitAuthor').value;
+            const email = document.getElementById('submitEmail').value;
+            const imageFile = document.getElementById('submitImage').files[0];
+            const videoFile = document.getElementById('submitVideo').files[0];
+            
+            // Convert image to base64
+            const processFiles = async () => {
+                let imageBase64 = 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800';
+                let videoBase64 = null;
+                
+                if (imageFile) {
+                    imageBase64 = await fileToBase64(imageFile);
+                }
+                
+                if (videoFile) {
+                    videoBase64 = await fileToBase64(videoFile);
+                }
+                
+                const submission = {
+                    id: Date.now(),
+                    title,
+                    category,
+                    excerpt,
+                    content,
+                    author,
+                    email,
+                    date: new Date().toLocaleDateString(),
+                    image: imageBase64,
+                    video: videoBase64,
+                    status: "pending"
+                };
+                
+                // Save to pending submissions
+                const savedSubmissions = localStorage.getItem('pendingSubmissions');
+                pendingSubmissions = savedSubmissions ? JSON.parse(savedSubmissions) : [];
+                pendingSubmissions.push(submission);
+                localStorage.setItem('pendingSubmissions', JSON.stringify(pendingSubmissions));
+                
+                // Show success message
+                document.getElementById('successMessage').classList.remove('hidden');
+                document.getElementById('submitForm').reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').classList.add('hidden');
+                }, 5000);
+            };
+            
+            processFiles();
+        }
+        
+        // Convert file to base64
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderNews() {
+            const grid = document.getElementById('newsGrid');
+            const articlesToShow = currentFilter 
+                ? newsArticles.filter(n => n.category === currentFilter && n.status === "published")
+                : newsArticles.filter(n => n.status === "published");
+            
+            grid.innerHTML = articlesToShow.map(news => `
+                <div class="news-card" onclick="showArticle(${news.id})">
+                    <img src="${news.image}" alt="${news.title}" class="news-image">
+                    <div class="news-content">
+                        <span class="news-category">${news.category}</span>
+                        <h3 class="news-title">${news.title}</h3>
+                        <p class="news-excerpt">${news.excerpt}</p>
+                        <div class="news-meta">
+                            <span>${news.date}</span>
+                            <span>By ${news.author}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showArticle(id) {
+            const article = newsArticles.find(n => n.id === id);
+            if (!article) return;
+            
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('articlePage').classList.remove('hidden');
+            document.getElementById('submitPage').classList.add('hidden');
+            
+            document.getElementById('articleCategory').textContent = article.category;
+            document.getElementById('articleTitle').textContent = article.title;
+            document.getElementById('articleDate').textContent = article.date;
+            document.getElementById('articleAuthor').textContent = `By ${article.author}`;
+            document.getElementById('articleImage').src = article.image;
+            
+            const videoContainer = document.getElementById('articleVideoContainer');
+            if (article.video) {
+                videoContainer.innerHTML = `
+                    <div class="video-container">
+                        <video controls>
+                            <source src="${article.video}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                `;
+            } else {
+                videoContainer.innerHTML = '';
+            }
+            
+            document.getElementById('articleBody').innerHTML = article.content.split('\n').map(p => `<p>${p}</p>`).join('');
+            
+            // Show related news
+            const related = newsArticles
+                .filter(n => n.id !== id && n.category === article.category && n.status === "published")
+                .slice(0, 3);
+            
+            const relatedGrid = document.getElementById('relatedNews');
+            relatedGrid.innerHTML = related.map(news => `
+                <div class="news-card" onclick="showArticle(${news.id})">
+                    <img src="${news.image}" alt="${news.title}" class="news-image">
+                    <div class="news-content">
+                        <span class="news-category">${news.category}</span>
+                        <h3 class="news-title">${news.title}</h3>
+                        <p class="news-excerpt">${news.excerpt}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            window.scrollTo(0, 0);
+        }
+
+        function showHome() {
+            document.getElementById('homePage').classList.remove('hidden');
+            document.getElementById('articlePage').classList.add('hidden');
+            document.getElementById('submitPage').classList.add('hidden');
+            loadNews();
+            renderNews();
+            window.scrollTo(0, 0);
+        }
+
+        function showSubmitForm() {
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('articlePage').classList.add('hidden');
+            document.getElementById('submitPage').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function filterCategory(category) {
+            currentFilter = category;
+            document.getElementById('homePage').classList.remove('hidden');
+            document.getElementById('articlePage').classList.add('hidden');
+            document.getElementById('submitPage').classList.add('hidden');
+            renderNews();
+            window.scrollTo(0, 0);
+        }
+
+        // Reload news every 30 seconds to get updates from admin
+        setInterval(loadNews, 30000);
+
+        // Initialize on load
+        loadNews();
+    </script>
+</body>
+</html>

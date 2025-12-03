@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - WorldWide News</title>
+    <!-- Google Fonts - Sinhala Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Serif+Sinhala:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Sinhala', 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(-45deg, #e8f4fd, #f5f5f5, #f0e8ff, #fff5f5);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Animated floating orbs */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(102, 126, 234, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(118, 75, 162, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 40% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+            animation: floatingOrbs 20s ease-in-out infinite;
+        }
+
+        @keyframes floatingOrbs {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(30px, -30px) scale(1.05);
+            }
+            66% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-image {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .view-site-btn {
+            background: white;
+            color: #667eea;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .view-site-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .admin-panel {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="file"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .news-table {
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .approve-btn, .edit-btn, .delete-btn, .view-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: opacity 0.3s;
+        }
+
+        .approve-btn {
+            background: #27ae60;
+            color: white;
+        }
+
+        .edit-btn {
+            background: #3498db;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .view-btn {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .approve-btn:hover, .edit-btn:hover, .delete-btn:hover, .view-btn:hover {
+            opacity: 0.8;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-published {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            .action-btns {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="logo.png" alt="Admin Logo" class="logo-image">
+                    <h1>Admin Dashboard - WorldWide News</h1>
+                </div>
+                <a href="index.html" class="view-site-btn" target="_blank">🌐 View Website</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Dashboard Stats -->
+        <div class="dashboard">
+            <div class="stat-card">
+                <div class="stat-number" id="totalNews">0</div>
+                <div class="stat-label">Published News</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pendingNews">0</div>
+                <div class="stat-label">Pending Submissions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="todayNews">0</div>
+                <div class="stat-label">Published Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalCategories">5</div>
+                <div class="stat-label">Categories</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('add')">➕ Add News</button>
+            <button class="tab-btn" onclick="switchTab('manage')">📰 Manage News</button>
+            <button class="tab-btn" onclick="switchTab('pending')">⏳ Pending Submissions</button>
+        </div>
+
+        <!-- Add News Tab -->
+        <div id="addTab" class="tab-content active">
+            <div class="admin-panel">
+                <h2 style="margin-bottom: 1.5rem;">Add New Article</h2>
+                <form id="newsForm" onsubmit="addNews(event)">
+                    <div class="form-group">
+                        <label for="title">News Title *</label>
+                        <input type="text" id="title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" required>
+                            <option value="World">World</option>
+                            <option value="Business">Business</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Entertainment">Entertainment</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="excerpt">Short Excerpt *</label>
+                        <textarea id="excerpt" placeholder="Write a brief summary..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="content">Full Content *</label>
+                        <textarea id="content" placeholder="Write the complete article..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="image">Upload Image</label>
+                        <input type="file" id="image" accept="image/*">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="video">Upload Video (optional)</label>
+                        <input type="file" id="video" accept="video/*">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="author">Author Name *</label>
+                        <input type="text" id="author" required>
+                    </div>
+                    
+                    <button type="submit" class="btn">✅ Publish News</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Manage News Tab -->
+        <div id="manageTab" class="tab-content">
+            <div class="news-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Author</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="newsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pending Submissions Tab -->
+        <div id="pendingTab" class="tab-content">
+            <div class="news-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Submitted By</th>
+                            <th>Email</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pendingTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- View Modal -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Preview Article</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        let newsArticles = [];
+        let pendingSubmissions = [];
+
+        // Load data
+        function loadData() {
+            const savedNews = localStorage.getItem('newsArticles');
+            const savedPending = localStorage.getItem('pendingSubmissions');
+            
+            newsArticles = savedNews ? JSON.parse(savedNews) : [];
+            pendingSubmissions = savedPending ? JSON.parse(savedPending) : [];
+            
+            updateStats();
+            renderManageNews();
+            renderPendingSubmissions();
+        }
+
+        // Update dashboard stats
+        function updateStats() {
+            const published = newsArticles.filter(n => n.status === 'published').length;
+            const pending = pendingSubmissions.length;
+            const today = newsArticles.filter(n => n.date === new Date().toLocaleDateString()).length;
+            
+            document.getElementById('totalNews').textContent = published;
+            document.getElementById('pendingNews').textContent = pending;
+            document.getElementById('todayNews').textContent = today;
+        }
+
+        // Add news
+        function addNews(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('title').value;
+            const category = document.getElementById('category').value;
+            const excerpt = document.getElementById('excerpt').value;
+            const content = document.getElementById('content').value;
+            const author = document.getElementById('author').value;
+            const imageFile = document.getElementById('image').files[0];
+            const videoFile = document.getElementById('video').files[0];
+            
+            // Convert files to base64
+            const processFiles = async () => {
+                let imageBase64 = 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800';
+                let videoBase64 = null;
+                
+                if (imageFile) {
+                    imageBase64 = await fileToBase64(imageFile);
+                }
+                
+                if (videoFile) {
+                    videoBase64 = await fileToBase64(videoFile);
+                }
+                
+                const newsItem = {
+                    id: Date.now(),
+                    title,
+                    category,
+                    excerpt,
+                    content,
+                    author,
+                    date: new Date().toLocaleDateString(),
+                    image: imageBase64,
+                    video: videoBase64,
+                    status: 'published'
+                };
+                
+                newsArticles.unshift(newsItem);
+                localStorage.setItem('newsArticles', JSON.stringify(newsArticles));
+                
+                document.getElementById('newsForm').reset();
+                alert('✅ News published successfully!');
+                loadData();
+            };
+            
+            processFiles();
+        }
+        
+        // Convert file to base64
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Switch tabs
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            if (tab === 'add') {
+                document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+                document.getElementById('addTab').classList.add('active');
+            } else if (tab === 'manage') {
+                document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+                document.getElementById('manageTab').classList.add('active');
+            } else if (tab === 'pending') {
+                document.querySelector('.tab-btn:nth-child(3)').classList.add('active');
+                document.getElementById('pendingTab').classList.add('active');
+            }
+        }
+
+        // Render manage news table
+        function renderManageNews() {
+            const tbody = document.getElementById('newsTableBody');
+            const published = newsArticles.filter(n => n.status === 'published');
+            
+            if (published.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No published news yet</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = published.map(news => `
+                <tr>
+                    <td><strong>${news.title}</strong></td>
+                    <td>${news.category}</td>
+                    <td>${news.author}</td>
+                    <td>${news.date}</td>
+                    <td><span class="status-badge status-published">Published</span></td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="view-btn" onclick="viewArticle(${news.id})">👁️ View</button>
+                            <button class="delete-btn" onclick="deleteNews(${news.id})">🗑️ Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Render pending submissions
+        function renderPendingSubmissions() {
+            const tbody = document.getElementById('pendingTableBody');
+            
+            if (pendingSubmissions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No pending submissions</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = pendingSubmissions.map(sub => `
+                <tr>
+                    <td><strong>${sub.title}</strong></td>
+                    <td>${sub.category}</td>
+                    <td>${sub.author}</td>
+                    <td>${sub.email}</td>
+                    <td>${sub.date}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="view-btn" onclick="viewSubmission(${sub.id})">👁️ View</button>
+                            <button class="approve-btn" onclick="approveSubmission(${sub.id})">✅ Approve</button>
+                            <button class="delete-btn" onclick="rejectSubmission(${sub.id})">❌ Reject</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // View article
+        function viewArticle(id) {
+            const article = newsArticles.find(n => n.id === id);
+            if (!article) return;
+            
+            document.getElementById('modalBody').innerHTML = `
+                <img src="${article.image}" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;" alt="${article.title}">
+                <h3>${article.title}</h3>
+                <p style="color: #666; margin: 0.5rem 0;"><strong>Category:</strong> ${article.category}</p>
+                <p style="color: #666; margin: 0.5rem 0;"><strong>Author:</strong> ${article.author}</p>
+                <p style="color: #666; margin: 0.5rem 0;"><strong>Date:</strong> ${article.date}</p>
+                <hr style="margin: 1rem 0;">
+                <p style="margin-bottom: 1rem;"><strong>Excerpt:</strong> ${article.excerpt}</p>
+                <p><strong>Content:</strong></p>
+                <p>${article.content}</p>
+            `;
+            document.getElementById('viewModal').classList.add('active');
+        }
+
+        // View submission
+        function viewSubmission(id) {
+            const submission = pendingSubmissions.find(s => s.id === id);
+            if (!submission) return;
+            
+            document.getElementById('modalBody').innerHTML = `
+                <img src="${submission.image}" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;" alt="${submission.title}">
+                <h3>${submission.title}</h3>
+                <p style="color: #666; margin: 0.5rem 0;"><strong>Category:</strong> ${submission.category}</p>
+                <p style="color: #666; margin: 0.5rem 0;"><strong>Submitted By:</strong> ${submission.author}</p>
+                <p style="color: #666; margin: 0.5rem 0;"><strong>Email:</strong> ${submission.email}</p>
+                <p style="color: #666; margin: 0.5rem 0;"><strong>Date:</strong> ${submission.date}</p>
+                <hr style="margin: 1rem 0;">
+                <p style="margin-bottom: 1rem;"><strong>Excerpt:</strong> ${submission.excerpt}</p>
+                <p><strong>Content:</strong></p>
+                <p>${submission.content}</p>
+            `;
+            document.getElementById('viewModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('viewModal').classList.remove('active');
+        }
+
+        // Delete news
+        function deleteNews(id) {
+            if (confirm('Are you sure you want to delete this news article?')) {
+                newsArticles = newsArticles.filter(n => n.id !== id);
+                localStorage.setItem('newsArticles', JSON.stringify(newsArticles));
+                loadData();
+            }
+        }
+
+        // Approve submission
+        function approveSubmission(id) {
+            const submission = pendingSubmissions.find(s => s.id === id);
+            if (!submission) return;
+            
+            submission.status = 'published';
+            newsArticles.unshift(submission);
+            pendingSubmissions = pendingSubmissions.filter(s => s.id !== id);
+            
+            localStorage.setItem('newsArticles', JSON.stringify(newsArticles));
+            localStorage.setItem('pendingSubmissions', JSON.stringify(pendingSubmissions));
+            
+            alert('✅ Submission approved and published!');
+            loadData();
+        }
+
+        // Reject submission
+        function rejectSubmission(id) {
+            if (confirm('Are you sure you want to reject this submission?')) {
+                pendingSubmissions = pendingSubmissions.filter(s => s.id !== id);
+                localStorage.setItem('pendingSubmissions', JSON.stringify(pendingSubmissions));
+                loadData();
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('viewModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Initialize
+        loadData();
+    </script>
+</body>
+</html>
